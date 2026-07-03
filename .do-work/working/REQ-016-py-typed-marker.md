@@ -1,7 +1,13 @@
 # REQ-016: Add py.typed marker
 
+<!-- claimed-start -->
+**Claimed by:** Toms-MacBook-Pro.local.37830
+**Claimed at:** 2026-07-03T23:41:12Z
+**Heartbeat:** 2026-07-03T23:41:12Z
+<!-- claimed-end -->
+
 **UR:** UR-003
-**Status:** backlog
+**Status:** in-progress
 **Created:** 2026-07-04
 **Layer:** none
 **Entry point:**
