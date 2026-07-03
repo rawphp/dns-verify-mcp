@@ -16,6 +16,7 @@ import asyncio
 import logging
 import os
 import sys
+from typing import Any
 
 from fastmcp import FastMCP
 
@@ -131,7 +132,7 @@ async def resolve_mx_batch(items: list[str], concurrency: int = 10) -> list[dict
         unique_raws: list[str] = []
         for raw in total:
             normalised = resolver.normalise(raw)
-            if not normalised.skipped and normalised.domain not in seen:
+            if normalised.domain is not None and normalised.domain not in seen:
                 seen.add(normalised.domain)
                 unique_raws.append(raw)
         if unique_raws:
@@ -160,7 +161,7 @@ def configure_logging() -> None:
     root.setLevel(logging.INFO)
 
 
-def _http_enabled(cli_http: bool, env: "os._Environ | dict") -> bool:
+def _http_enabled(cli_http: bool, env: os._Environ | dict) -> bool:
     if cli_http:
         return True
     return env.get("DNS_VERIFY_HTTP", "").strip().lower() in ("1", "true", "yes", "on")
@@ -185,7 +186,7 @@ def apply_http_auth(token: str | None) -> None:
     app.auth = StaticTokenVerifier({token: {"client_id": "dns-verify-client", "scopes": []}})
 
 
-def http_asgi_app(path: str | None = None):
+def http_asgi_app(path: str | None = None) -> Any:
     """Return the Starlette ASGI app for HTTP mode (used by tests and ASGI hosts)."""
     return app.http_app(path=path)
 
@@ -219,7 +220,7 @@ def main(argv: list[str] | None = None) -> None:
         except ValueError as exc:
             logger.error("%s", exc)
             print(f"error: {exc}", file=sys.stderr)
-            raise SystemExit(1)
+            raise SystemExit(1) from exc
         logger.info(
             "dns-verify-mcp starting on http://%s:%s (resolver=%s, bearer auth ON)",
             args.host,
