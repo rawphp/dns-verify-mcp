@@ -1,7 +1,13 @@
 # REQ-019: Replace blitzm.com with gmail.com in docs and tests
 
+<!-- claimed-start -->
+**Claimed by:** Toms-MacBook-Pro.local.54427
+**Claimed at:** 2026-07-03T23:57:53Z
+**Heartbeat:** 2026-07-03T23:57:53Z
+<!-- claimed-end -->
+
 **UR:** UR-003
-**Status:** backlog
+**Status:** in-progress
 **Created:** 2026-07-04
 **Layer:** none
 **Entry point:**
