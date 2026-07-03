@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "dns-verify": {
+      "command": "/absolute/path/to/dns-verify-mcp/.venv/bin/dns-verify-mcp",
+      "args": [],
+      "env": {
+        "DNS_VERIFY_TIMEOUT": "3.0",
+        "DNS_VERIFY_CACHE_TTL": "300",
+        "DNS_VERIFY_RESOLVER": "system"
+      }
+    }
+  }
+}
