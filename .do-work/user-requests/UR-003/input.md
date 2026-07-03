@@ -1,8 +1,61 @@
 ---
 ur: UR-003
 received: 2026-07-04
-status: intake
+status: captured
+classification: feature
+layers_in_scope: [core, server]
+layer_decisions: {}
+reqs:
+  - { id: REQ-014, layer: none, integration_confidence: n/a }
+  - { id: REQ-015, layer: none, integration_confidence: n/a }
+  - { id: REQ-016, layer: none, integration_confidence: n/a }
+  - { id: REQ-017, layer: none, integration_confidence: n/a }
+  - { id: REQ-018, layer: none, integration_confidence: n/a }
+  - { id: REQ-019, layer: none, integration_confidence: n/a }
+  - { id: REQ-020, layer: none, integration_confidence: n/a }
+  - { id: REQ-021, layer: core, integration_confidence: high }
+  - { id: REQ-022, layer: server, integration_confidence: high }
+  - { id: REQ-023, layer: none, integration_confidence: n/a }
+  - { id: REQ-024, layer: core, integration_confidence: high }
+  - { id: REQ-025, layer: server, integration_confidence: high }
+  - { id: REQ-026, layer: none, integration_confidence: n/a }
+  - { id: REQ-027, layer: server, integration_confidence: high }
+  - { id: REQ-028, layer: none, integration_confidence: n/a }
+  - { id: REQ-029, layer: none, integration_confidence: n/a }
+acknowledged_partials: []
 ---
+
+<!-- capture-summary-start -->
+## Capture summary (2026-07-04)
+
+| Item | Value |
+|---|---|
+| Classification | feature |
+| Layers in scope | core, server |
+| Layer decisions | (none — all covered) |
+| REQs generated | 16 |
+
+| REQ | Layer | Integration confidence |
+|---|---|---|
+| REQ-014 | none | n/a |
+| REQ-015 | none | n/a |
+| REQ-016 | none | n/a |
+| REQ-017 | none | n/a |
+| REQ-018 | none | n/a |
+| REQ-019 | none | n/a |
+| REQ-020 | none | n/a |
+| REQ-021 | core | high |
+| REQ-022 | server | high |
+| REQ-023 | none | n/a |
+| REQ-024 | core | high |
+| REQ-025 | server | high |
+| REQ-026 | none | n/a |
+| REQ-027 | server | high |
+| REQ-028 | none | n/a |
+| REQ-029 | none | n/a |
+
+Note (2026-07-04, capture): mid-capture the user manually re-inited the local git history, deleted BUILD_PROMPT.md, and emptied the GitHub repo — brief items 1–2 are partially pre-completed; the remaining cutover (clean init commit, fresh public repo, PyPI, listings) is scoped to REQ-029.
+<!-- capture-summary-end -->
 
 # UR-003: User Request
 

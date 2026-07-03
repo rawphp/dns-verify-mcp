@@ -1,0 +1,12 @@
+2026-07-04 | UR-001 | HTTP transport + bearer auth is a required deliverable, not optional | production topology = agent in no-egress sandbox reaching a networked server on a separate host (clarification)
+2026-07-04 | UR-001 | reserved-name skip set = IP literals, localhost, RFC6761/2606 TLDs (.localhost/.local/.test/.example/.invalid), .internal, single-label bare names; the IP/reserved check runs on raw input BEFORE IDNA | "private/reserved names" was under-specified in the brief (clarification)
+2026-07-04 | UR-001 | split resolver.py work into normalisation / verdict-resolution / backends+cache as three REQs | each is independently testable and keeps the verdict decision tree (the correctness core) isolated
+2026-07-04 | UR-001 | null-MX detection must run before exchange trailing-dot normalisation | stripping "." to "" would erase the RFC 7505 null-MX signal (ideate Challenger)
+2026-07-04 | UR-002 | domain resolving to ANY disallowed IP (private/loopback/link-local/reserved) → new verdict `unsafe_resolution` + `resolves_to_private` flag + `reason` code | flags internal/split-horizon domains as not-real external leads; defense-in-depth (tool is passive-only, never connects)
+2026-07-04 | UR-002 | add structured `reason` enum populated on EVERY verdict | caller branches on cause without regex-ing free-text error/notes
+2026-07-04 | UR-002 | requires-python relaxed to >=3.10 | actual deploy target is 3.10; code already 3.10-safe; the >=3.11 pin blocked pip install
+2026-07-04 | UR-002 | reserved-name set expanded to full IANA-ish set (.onion .alt .arpa family + second-level example.com/net/org) | the UR-001 "standard set" was under-delivered
+2026-07-04 | UR-003 | history cutover + GitHub/PyPI/listing steps are human post-merge validation on REQ-029, never worker-executed | workers cannot rewrite main history or act on external services safely
+2026-07-04 | UR-003 | exchange-triggered unsafe_resolution carries distinct reason `mx_resolves_to_private`; all MX exchanges checked; transient exchange-lookup failures swallowed | callers must distinguish domain-IP vs MX-host triggers (clarification)
+2026-07-04 | UR-003 | gmail.com is the canonical docs/tests example domain | obviously illustrative, live-reproduces mail_ok (clarification)
+2026-07-04 | UR-003 | user manually re-inited local git, deleted BUILD_PROMPT.md, and emptied the GitHub repo mid-capture (2026-07-04) | brief items 1-2 partially pre-completed; remaining cutover scoped to REQ-029

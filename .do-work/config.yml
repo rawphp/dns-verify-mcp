@@ -1,0 +1,91 @@
+# do-work configuration
+# Edit this file to customize agent behavior.
+# Full schema and defaults: agents/config.md (canonical template)
+
+project:
+  name: "dns-verify-mcp"
+
+# core   = pure DNS logic (resolver.py) — name -> result dict, resolver-injectable, no mcp imports
+# server = FastMCP transport layer (server.py) — tool defs, docstrings, stdio/http wiring
+layers: [core, server]
+
+test:
+  suite_command: "pytest"
+
+log:
+  enabled: true
+  platforms: []          # e.g. [x, linkedin]
+  drafts_per_platform: 2
+  batch_size: 2            # drafts per batch (2 drafts + More + Skip = 4 options in AskUserQuestion)
+  audience: ""           # e.g. "indie hackers", "enterprise devs", "startup founders"
+  voice: ""              # e.g. "casual and direct", "thoughtful and technical"
+  max_chars:             # per-platform character ceiling the log agent must keep each draft under
+    x: 280
+    blog: 500
+    linkedin: 1300
+
+next_steps:
+  enabled: false         # when true, agents present next-step options via AskUserQuestion after each phase
+
+feedback:
+  enabled: false         # when true, agents file GitHub issues on notable events
+  repo: rawphp/do-work  # GitHub repo (owner/name) for system-class feedback issues
+  label: auto:do-work-feedback  # label applied to every filed issue; must exist in the target repo
+  project_repo: ""       # GitHub repo for project-class events; falls back to feedback.repo when empty
+
+parallel:
+  stale_threshold_seconds: 900  # seconds of heartbeat silence before a working/ slot is considered stale
+
+review:
+  required: true          # post-build review gate must pass before archive
+  adversarial: false      # when true AND check-policy.sh exits 2, dispatch 3 lens-scoped reviewers
+
+acceptance:
+  evidence_required: true # each acceptance criterion needs passing evidence
+
+risk:
+  require_review:
+    - migrations
+    - auth
+    - billing
+    - payments
+    - files_changed_over: 8
+    - acceptance_criteria_over: 6
+
+security:
+  blocked_paths:
+    - .env
+    - .env.*
+  blocked_commands:
+    - rm -rf
+    - git push --force
+    - git push -f
+    - git reset --hard
+    - git checkout --
+
+model:
+  default: sonnet
+  escalation: opus
+
+cost:
+  budget: ""             # optional user-defined budget/limit; empty means unset
+
+ledger:
+  enabled: true          # write .do-work/runs/RUN-NNN.yml records
+
+delivery:
+  mode: merge            # "merge" (default) or "pr"
+  pr:
+    granularity: req     # only consulted when mode: pr
+
+worktree:
+  link_paths: []         # extra dependency dirs to symlink into worker worktrees
+  setup_command: ""      # optional fallback when a dependency dir cannot be symlinked
+
+verify:
+  threshold: 90          # minimum confidence score (0-100) for go to auto-run without --force
+
+notifications:
+  on_pending_validation: ""  # shell command to run when a REQ parks as pending-validation
+
+routing: []
