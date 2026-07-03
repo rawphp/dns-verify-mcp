@@ -1,7 +1,13 @@
 # REQ-024: resolver — guard where MX exchanges resolve
 
+<!-- claimed-start -->
+**Claimed by:** Toms-MacBook-Pro.local.21781
+**Claimed at:** 2026-07-03T23:24:11Z
+**Heartbeat:** 2026-07-03T23:24:11Z
+<!-- claimed-end -->
+
 **UR:** UR-003
-**Status:** backlog
+**Status:** in-progress
 **Created:** 2026-07-04
 **Layer:** core
 **Entry point:**
