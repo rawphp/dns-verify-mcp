@@ -1,7 +1,13 @@
 # REQ-014: Add LICENSE file and migrate pyproject to SPDX license
 
+<!-- claimed-start -->
+**Claimed by:** Toms-MacBook-Pro.local.27177
+**Claimed at:** 2026-07-03T23:31:20Z
+**Heartbeat:** 2026-07-03T23:31:20Z
+<!-- claimed-end -->
+
 **UR:** UR-003
-**Status:** backlog
+**Status:** in-progress
 **Created:** 2026-07-04
 **Layer:** none
 **Entry point:**
