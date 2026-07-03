@@ -1,23 +1,17 @@
 # REQ-021: resolver — populate aaaa in the result dict
 
-<!-- claimed-start -->
-**Claimed by:** Toms-MacBook-Pro.local.15207
-**Claimed at:** 2026-07-03T23:16:00Z
-**Heartbeat:** 2026-07-03T23:16:00Z
-<!-- claimed-end -->
-
 **UR:** UR-003
-**Status:** in-progress
+**Status:** done
 **Created:** 2026-07-04
 **Layer:** core
 **Entry point:**
 **Terminal state:**
 **Parent:** REQ-020
-**Closure proof:**
+**Closure proof:** checkpoint_log:passed commit:6834b82
 **Criteria approved:** agent-drafted
 **Priority:** 3
 **Size:** M
-**Files:** src/dns_verify_mcp/resolver.py, tests/test_resolver.py
+**Files:** src/dns_verify_mcp/resolver.py, tests/test_resolver.py, tests/test_server.py
 **Depends on:**
 
 ## Task
@@ -36,10 +30,10 @@ Child of path-unit REQ-020 (brief item 10). `_gather_addresses` (resolver.py:335
 
 ## Acceptance Criteria
 
-- [ ] `_base_result` includes `"aaaa": []` and `resolve_domain` populates it with the AAAA list from `_gather_addresses` on all verdict paths, including the null-MX branch
-- [ ] A fake-resolver test asserts `check()` returns the injected AAAA addresses in `result["aaaa"]` for a mail_ok domain, and `[]` when the resolver raises for AAAA
-- [ ] Skip/error results carry `"aaaa": []` (not a missing key)
-- [ ] `pytest` green
+- [x] `_base_result` includes `"aaaa": []` and `resolve_domain` populates it with the AAAA list from `_gather_addresses` on all verdict paths, including the null-MX branch
+- [x] A fake-resolver test asserts `check()` returns the injected AAAA addresses in `result["aaaa"]` for a mail_ok domain, and `[]` when the resolver raises for AAAA
+- [x] Skip/error results carry `"aaaa": []` (not a missing key)
+- [x] `pytest` green
 
 ## Verification Steps
 
@@ -57,3 +51,9 @@ Child of path-unit REQ-020 (brief item 10). `_gather_addresses` (resolver.py:335
 **Data dependencies:** Reads the AAAA list already returned by `_gather_addresses` (src/dns_verify_mcp/resolver.py:335); writes the result dict built by `_base_result` (src/dns_verify_mcp/resolver.py:284).
 
 **Service dependencies:** None beyond the existing injected `resolver_fn` contract (ResolverFn, src/dns_verify_mcp/resolver.py:58).
+
+## Outputs
+
+- src/dns_verify_mcp/resolver.py — Added `"aaaa": []` to `_base_result` and populated it in `resolve_domain` on both the main A/AAAA path and the null-MX branch (previously discarded via `a, _aaaa, _ = ...`).
+- tests/test_resolver.py — Added `TestAAAAField` (8 tests: populated on mail_ok/no_mail/null_mx, empty on resolver-raises/skip/dead_domain/error, cache round-trip); added `aaaa` to `_DOCUMENTED_KEYS` and mail_ok assertions.
+- tests/test_server.py — Added `aaaa` to the server layer's duplicated `_DOCUMENTED_KEYS` schema-pin constant so `test_resolve_mx_returns_full_documented_schema` stays in sync with the core result shape.
