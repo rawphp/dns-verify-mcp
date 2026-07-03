@@ -16,11 +16,14 @@ from __future__ import annotations
 import ipaddress
 import os
 import time
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from datetime import datetime, timezone
-from typing import Callable, Mapping, Optional
+from typing import TYPE_CHECKING
 from urllib.parse import urlsplit
 
+if TYPE_CHECKING:
+    import httpx
 
 # ---------------------------------------------------------------------------
 # Resolver contract
@@ -282,7 +285,7 @@ _REASON_TIMEOUT = "timeout"
 _REASON_SERVFAIL = "servfail"
 
 
-def _utc_now_iso(now: Optional[datetime] = None) -> str:
+def _utc_now_iso(now: datetime | None = None) -> str:
     dt = now or datetime.now(timezone.utc)
     return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -308,7 +311,7 @@ def _base_result(domain: str | None, resolver_label: str, checked_at: str) -> di
     }
 
 
-def _mx_fields(item) -> tuple[int, str]:
+def _mx_fields(item: tuple[int, str]) -> tuple[int, str]:
     """Coerce a resolver MX record into ``(priority, exchange)``."""
     priority, exchange = item
     return int(priority), str(exchange)
@@ -478,8 +481,8 @@ def check(
     raw: str,
     resolver_fn: ResolverFn,
     resolver_label: str = "system",
-    now: Optional[datetime] = None,
-    cache: "TTLCache | None" = None,
+    now: datetime | None = None,
+    cache: TTLCache | None = None,
 ) -> dict:
     """Normalise ``raw`` then resolve it, returning the documented result dict.
 
@@ -492,7 +495,7 @@ def check(
     checked_at = _utc_now_iso(now)
     try:
         normalised = normalise(raw)
-        if normalised.skipped:
+        if normalised.domain is None:
             result = _base_result(None, resolver_label, checked_at)
             result["input"] = raw
             return _as_error(
@@ -534,7 +537,7 @@ class Config:
     doh_url: str = "https://dns.google/resolve"
 
 
-def config_from_env(env: Optional[Mapping[str, str]] = None) -> Config:
+def config_from_env(env: Mapping[str, str] | None = None) -> Config:
     """Build a :class:`Config` from ``DNS_VERIFY_*`` env vars with defaults."""
     env = env if env is not None else os.environ
     return Config(
@@ -594,7 +597,7 @@ def doh_resolver_fn(
     *,
     url: str = "https://dns.google/resolve",
     timeout: float = 3.0,
-    client=None,
+    client: httpx.Client | None = None,
 ) -> list:
     """Resolve via DNS-over-HTTPS JSON API (outbound 443 only).
 
@@ -605,7 +608,7 @@ def doh_resolver_fn(
     import httpx
 
     owns_client = client is None
-    if owns_client:
+    if client is None:
         client = httpx.Client(timeout=timeout)
     try:
         try:
@@ -652,7 +655,9 @@ def doh_resolver_fn(
             client.close()
 
 
-def make_resolver_fn(config: Config, client=None) -> tuple[ResolverFn, str]:
+def make_resolver_fn(
+    config: Config, client: httpx.Client | None = None
+) -> tuple[ResolverFn, str]:
     """Return ``(resolver_fn, label)`` for the configured backend.
 
     ``client`` (an httpx.Client) is optional and only used by the DoH backend;
@@ -684,7 +689,7 @@ def make_resolver_fn(config: Config, client=None) -> tuple[ResolverFn, str]:
 class TTLCache:
     """Tiny in-process TTL cache. ``clock`` returns monotonic seconds."""
 
-    def __init__(self, ttl_seconds: float, clock: Optional[Callable[[], float]] = None):
+    def __init__(self, ttl_seconds: float, clock: Callable[[], float] | None = None):
         self.ttl = ttl_seconds
         self._clock = clock or time.monotonic
         self._store: dict[str, tuple[float, dict]] = {}

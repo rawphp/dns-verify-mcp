@@ -295,7 +295,9 @@ def test_http_endpoint_401_without_token_200_with(restore_auth) -> None:
                     "/mcp/", json=_MCP_INIT, headers={**_MCP_HDR, "Authorization": "Bearer WRONG"}
                 )
                 valid = await client.post(
-                    "/mcp/", json=_MCP_INIT, headers={**_MCP_HDR, "Authorization": "Bearer TESTTOKEN"}
+                    "/mcp/",
+                    json=_MCP_INIT,
+                    headers={**_MCP_HDR, "Authorization": "Bearer TESTTOKEN"},
                 )
                 return no_auth.status_code, wrong.status_code, valid.status_code
 

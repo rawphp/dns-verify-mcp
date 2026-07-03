@@ -6,7 +6,6 @@ import pytest
 
 from dns_verify_mcp import resolver
 
-
 # --------------------------------------------------------------------------
 # Input normalisation & reserved-name guard (REQ-002)
 # --------------------------------------------------------------------------
@@ -267,7 +266,11 @@ class TestVerdicts:
     def test_mx_sorted_ascending_and_normalised(self) -> None:
         fake = FakeResolver(
             {
-                "MX": [(20, "B.MX.test-corp.io."), (10, "a.mx.test-corp.io."), (30, "c.mx.test-corp.io.")],
+                "MX": [
+                    (20, "B.MX.test-corp.io."),
+                    (10, "a.mx.test-corp.io."),
+                    (30, "c.mx.test-corp.io."),
+                ],
                 "A": ["1.2.3.4"],
             }
         )
@@ -332,16 +335,22 @@ class TestDoHBackend:
             rdtype = request.url.params.get("type")
             if rdtype == "MX":
                 return httpx.Response(
-                    200, json={"Status": 0, "Answer": [{"type": 15, "data": "10 aspmx.l.google.com."}]}
+                    200,
+                    json={"Status": 0, "Answer": [{"type": 15, "data": "10 aspmx.l.google.com."}]},
                 )
             if rdtype == "A":
-                return httpx.Response(200, json={"Status": 0, "Answer": [{"type": 1, "data": "142.250.0.0"}]})
+                return httpx.Response(
+                    200,
+                    json={"Status": 0, "Answer": [{"type": 1, "data": "142.250.0.0"}]},
+                )
             return httpx.Response(200, json={"Status": 0, "Answer": []})
 
         client = _doh_client(handler)
 
         def fn(name: str, rdtype: str):
-            return resolver.doh_resolver_fn(name, rdtype, url="https://dns.google/resolve", client=client)
+            return resolver.doh_resolver_fn(
+                name, rdtype, url="https://dns.google/resolve", client=client
+            )
 
         r = resolver.check("blitzm.com", fn, resolver_label="doh", now=_FIXED_NOW)
         assert r["verdict"] == "mail_ok"
@@ -354,7 +363,9 @@ class TestDoHBackend:
         client = _doh_client(handler)
 
         def fn(name: str, rdtype: str):
-            return resolver.doh_resolver_fn(name, rdtype, url="https://dns.google/resolve", client=client)
+            return resolver.doh_resolver_fn(
+                name, rdtype, url="https://dns.google/resolve", client=client
+            )
 
         r = resolver.check("nonexistent-xyz.com", fn, resolver_label="doh", now=_FIXED_NOW)
         assert r["verdict"] == "dead_domain"
@@ -521,7 +532,11 @@ class TestMXExchangeGuard:
 class TestReasonPerVerdict:
     def test_reason_codes_map_to_verdicts(self) -> None:
         cases = [
-            (FakeResolver({"MX": [(10, "mx.a.io.")], "A": ["1.1.1.1"]}), "mail_ok", "has_usable_mx"),
+            (
+                FakeResolver({"MX": [(10, "mx.a.io.")], "A": ["1.1.1.1"]}),
+                "mail_ok",
+                "has_usable_mx",
+            ),
             (FakeResolver({"MX": [(0, ".")], "A": ["1.1.1.1"]}), "null_mx", "null_mx"),
             (FakeResolver({"MX": resolver.NoAnswer, "A": ["1.1.1.1"]}), "no_mail", "no_mx"),
             (FakeResolver({"MX": resolver.NXDomain}), "dead_domain", "nxdomain"),
