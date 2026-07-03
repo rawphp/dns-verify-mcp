@@ -1,7 +1,13 @@
 # REQ-015: Complete pyproject metadata (authors, urls, readme, keywords, classifiers)
 
+<!-- claimed-start -->
+**Claimed by:** Toms-MacBook-Pro.local.33678
+**Claimed at:** 2026-07-03T23:36:45Z
+**Heartbeat:** 2026-07-03T23:36:45Z
+<!-- claimed-end -->
+
 **UR:** UR-003
-**Status:** backlog
+**Status:** in-progress
 **Created:** 2026-07-04
 **Layer:** none
 **Entry point:**
