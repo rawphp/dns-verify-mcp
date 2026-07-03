@@ -78,7 +78,7 @@ Every result also carries a stable machine `reason` code so a caller can branch 
 
 ## Requirements
 
-- Python **3.11+**.
+- Python **3.10+**.
 - **Outbound DNS**: UDP/53 to the system resolver (default), **or** DoH over
   outbound 443 for hosts where UDP/53 is blocked (`DNS_VERIFY_RESOLVER=doh`).
 
