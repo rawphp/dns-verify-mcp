@@ -1,19 +1,13 @@
 # REQ-016: Add py.typed marker
 
-<!-- claimed-start -->
-**Claimed by:** Toms-MacBook-Pro.local.37830
-**Claimed at:** 2026-07-03T23:41:12Z
-**Heartbeat:** 2026-07-03T23:41:12Z
-<!-- claimed-end -->
-
 **UR:** UR-003
-**Status:** in-progress
+**Status:** done
 **Created:** 2026-07-04
 **Layer:** none
 **Entry point:**
 **Terminal state:**
 **Parent:**
-**Closure proof:**
+**Closure proof:** checkpoint_log:passed commit:f084e36
 **Criteria approved:** agent-drafted
 **Priority:** 2
 **Size:** S
@@ -30,8 +24,8 @@ Brief item 8: "py.typed marker missing — you have full type hints but no marke
 
 ## Acceptance Criteria
 
-- [ ] `src/dns_verify_mcp/py.typed` exists and is empty
-- [ ] A built wheel contains `dns_verify_mcp/py.typed`
+- [x] `src/dns_verify_mcp/py.typed` exists and is empty
+- [x] A built wheel contains `dns_verify_mcp/py.typed`
 
 ## Verification Steps
 
@@ -43,3 +37,7 @@ Brief item 8: "py.typed marker missing — you have full type hints but no marke
    - Expected: wheel listing shows `dns_verify_mcp/py.typed`
 3. **test** `pytest`
    - Expected: full suite green
+
+## Outputs
+
+- src/dns_verify_mcp/py.typed — Empty PEP 561 marker so downstream type checkers see the package's type hints; verified present (0 bytes) in the built wheel.
