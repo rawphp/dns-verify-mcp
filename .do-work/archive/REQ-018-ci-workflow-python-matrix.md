@@ -1,19 +1,13 @@
 # REQ-018: GitHub Actions CI — pytest matrix 3.10–3.13 + lint/type jobs
 
-<!-- claimed-start -->
-**Claimed by:** Toms-MacBook-Pro.local.49904
-**Claimed at:** 2026-07-03T23:53:02Z
-**Heartbeat:** 2026-07-03T23:53:02Z
-<!-- claimed-end -->
-
 **UR:** UR-003
-**Status:** in-progress
+**Status:** done
 **Created:** 2026-07-04
 **Layer:** none
 **Entry point:**
 **Terminal state:**
 **Parent:**
-**Closure proof:**
+**Closure proof:** checkpoint_log:passed commit:01bbc9f
 **Criteria approved:** agent-drafted
 **Priority:** 2
 **Size:** S
@@ -35,10 +29,10 @@ Brief item 5: "No CI. A GitHub Actions matrix running pytest on 3.10–3.13. For
 
 ## Acceptance Criteria
 
-- [ ] `.github/workflows/ci.yml` exists, is valid YAML, and defines a pytest job with matrix entries for exactly 3.10, 3.11, 3.12, 3.13
-- [ ] The workflow runs `ruff check .` and `mypy src` (either in the matrix job or a separate lint job)
-- [ ] README Requirements section says Python 3.10+ (no remaining "3.11+" claim)
-- [ ] `pytest` green locally
+- [x] `.github/workflows/ci.yml` exists, is valid YAML, and defines a pytest job with matrix entries for exactly 3.10, 3.11, 3.12, 3.13
+- [x] The workflow runs `ruff check .` and `mypy src` (either in the matrix job or a separate lint job)
+- [x] README Requirements section says Python 3.10+ (no remaining "3.11+" claim)
+- [x] `pytest` green locally
 
 ## Verification Steps
 
@@ -50,3 +44,8 @@ Brief item 5: "No CI. A GitHub Actions matrix running pytest on 3.10–3.13. For
    - Expected: no `3.11+` match remains; Requirements cites 3.10+
 3. **test** `pytest`
    - Expected: full suite green
+
+## Outputs
+
+- .github/workflows/ci.yml — GitHub Actions workflow on push/PR: `test` job (matrix 3.10/3.11/3.12/3.13, uv-provisioned, offline `pytest -q`, no `--live`) + `lint` job (`ruff check .`, `mypy src`).
+- README.md — Corrected Requirements line from Python 3.11+ to 3.10+ to match `requires-python >=3.10`.
