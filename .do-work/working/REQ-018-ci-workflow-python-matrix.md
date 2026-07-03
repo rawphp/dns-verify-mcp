@@ -1,7 +1,13 @@
 # REQ-018: GitHub Actions CI — pytest matrix 3.10–3.13 + lint/type jobs
 
+<!-- claimed-start -->
+**Claimed by:** Toms-MacBook-Pro.local.49904
+**Claimed at:** 2026-07-03T23:53:02Z
+**Heartbeat:** 2026-07-03T23:53:02Z
+<!-- claimed-end -->
+
 **UR:** UR-003
-**Status:** backlog
+**Status:** in-progress
 **Created:** 2026-07-04
 **Layer:** none
 **Entry point:**
