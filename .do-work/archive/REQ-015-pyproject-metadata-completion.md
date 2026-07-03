@@ -1,19 +1,13 @@
 # REQ-015: Complete pyproject metadata (authors, urls, readme, keywords, classifiers)
 
-<!-- claimed-start -->
-**Claimed by:** Toms-MacBook-Pro.local.33678
-**Claimed at:** 2026-07-03T23:36:45Z
-**Heartbeat:** 2026-07-03T23:36:45Z
-<!-- claimed-end -->
-
 **UR:** UR-003
-**Status:** in-progress
+**Status:** done
 **Created:** 2026-07-04
 **Layer:** none
 **Entry point:**
 **Terminal state:**
 **Parent:**
-**Closure proof:**
+**Closure proof:** checkpoint_log:passed commit:5bb65d2
 **Criteria approved:** agent-drafted
 **Priority:** 2
 **Size:** S
@@ -36,10 +30,10 @@ Brief item 4: "pyproject metadata is bare — no authors, no [project.urls], no 
 
 ## Acceptance Criteria
 
-- [ ] `pyproject.toml` `[project]` contains `authors` (Tom Kaczocha / tomkaczocha@gmail.com), `readme = "README.md"`, non-empty `keywords`, and classifiers covering Python 3.10–3.13 and `Typing :: Typed`
-- [ ] `[project.urls]` has Homepage, Repository, and Issues entries all under `https://github.com/rawphp/dns-verify-mcp`
-- [ ] No `License ::` classifier is present
-- [ ] `pip install -e .` succeeds with the new metadata
+- [x] `pyproject.toml` `[project]` contains `authors` (Tom Kaczocha / tomkaczocha@gmail.com), `readme = "README.md"`, non-empty `keywords`, and classifiers covering Python 3.10–3.13 and `Typing :: Typed`
+- [x] `[project.urls]` has Homepage, Repository, and Issues entries all under `https://github.com/rawphp/dns-verify-mcp`
+- [x] No `License ::` classifier is present
+- [x] `pip install -e .` succeeds with the new metadata
 
 ## Verification Steps
 
@@ -51,3 +45,7 @@ Brief item 4: "pyproject metadata is bare — no authors, no [project.urls], no 
    - Expected: install succeeds; `pip show dns-verify-mcp` shows author and home-page/project-URL fields populated
 3. **test** `pytest`
    - Expected: full suite green
+
+## Outputs
+
+- pyproject.toml — Completed `[project]` metadata: `authors` (Tom Kaczocha <tomkaczocha@gmail.com>), `readme = "README.md"`, `keywords`, `classifiers` (Dev Status 4-Beta, Intended Audience, Python 3.10–3.13, Topic :: Internet :: Name Service (DNS), Typing :: Typed — no `License ::` classifier), and `[project.urls]` Homepage/Repository/Issues under https://github.com/rawphp/dns-verify-mcp. REQ-014's SPDX `license = "MIT"` preserved.

@@ -1,0 +1,48 @@
+run_id: RUN-004
+req: REQ-015
+ur: UR-003
+agent_id: "Toms-MacBook-Pro.local.37071"
+model: "sonnet"
+branch: "req/REQ-015"
+started_at: "2026-07-03T23:41:02Z"
+ended_at: "2026-07-03T23:41:02Z"
+result: "done"
+review_outcome: "passed"
+proof_status: "unproven"
+cost_estimate: "0.20"
+cost_estimate_num: 0.20
+pr_url: ""
+commands:
+  []
+tests:
+  []
+changed_files:
+  - "[build-system]"
+  - "requires = [\"hatchling\"]"
+  - "build-backend = \"hatchling.build\""
+  - "[project]"
+  - "name = \"dns-verify-mcp\""
+  - "version = \"0.1.0\""
+  - "description = \"Passive DNS verification MCP server (pre-send bounce gate) exposing resolve_mx.\""
+  - "requires-python = \">=3.10\""
+  - "license = \"MIT\""
+  - "# Minimal, auditable dependencies only. NO email-verification SaaS, data broker,"
+  - "# or paid API — this tool reads public DNS records and nothing else."
+  - "dependencies = ["
+  - "    \"fastmcp>=3.4,<4\","
+  - "    \"dnspython>=2.8,<3\","
+  - "    \"httpx>=0.28,<1\","
+  - "]"
+  - "[project.optional-dependencies]"
+  - "dev = ["
+  - "    \"pytest>=9.0\","
+  - "]"
+  - "[project.scripts]"
+  - "dns-verify-mcp = \"dns_verify_mcp.server:main\""
+  - "[tool.hatch.build.targets.wheel]"
+  - "packages = [\"src/dns_verify_mcp\"]"
+  - "[tool.pytest.ini_options]"
+  - "testpaths = [\"tests\"]"
+  - "markers = ["
+  - "    \"live: requires live network DNS; skipped unless --live is passed\","
+  - "]"
