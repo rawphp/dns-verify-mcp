@@ -1,19 +1,13 @@
 # REQ-024: resolver — guard where MX exchanges resolve
 
-<!-- claimed-start -->
-**Claimed by:** Toms-MacBook-Pro.local.21781
-**Claimed at:** 2026-07-03T23:24:11Z
-**Heartbeat:** 2026-07-03T23:24:11Z
-<!-- claimed-end -->
-
 **UR:** UR-003
-**Status:** in-progress
+**Status:** done
 **Created:** 2026-07-04
 **Layer:** core
 **Entry point:**
 **Terminal state:**
 **Parent:** REQ-023
-**Closure proof:**
+**Closure proof:** checkpoint_log:passed commit:5dbf52a
 **Criteria approved:** agent-drafted
 **Priority:** 3
 **Size:** M
@@ -37,11 +31,11 @@ Child of path-unit REQ-023 (brief item 11). Clarified design in UR-003 clarifica
 
 ## Acceptance Criteria
 
-- [ ] A domain with public own-IPs whose MX exchange resolves to a disallowed IP (e.g. `10.0.0.5`) returns `verdict "unsafe_resolution"`, `resolves_to_private: true`, `reason "mx_resolves_to_private"`, and notes naming the exchange and IP
-- [ ] An exchange whose A/AAAA lookups raise `Timeout`/`ServFail`/`NoAnswer` is skipped silently — a domain with usable MX and public own-IPs stays `mail_ok`
-- [ ] A domain whose own A/AAAA is disallowed returns reason `resolves_to_private` (not `mx_resolves_to_private`) — domain guard precedence
-- [ ] With multiple MX records, a disallowed IP on any exchange (including the highest-priority-number backup) trips the guard
-- [ ] `pytest` green
+- [x] A domain with public own-IPs whose MX exchange resolves to a disallowed IP (e.g. `10.0.0.5`) returns `verdict "unsafe_resolution"`, `resolves_to_private: true`, `reason "mx_resolves_to_private"`, and notes naming the exchange and IP
+- [x] An exchange whose A/AAAA lookups raise `Timeout`/`ServFail`/`NoAnswer` is skipped silently — a domain with usable MX and public own-IPs stays `mail_ok`
+- [x] A domain whose own A/AAAA is disallowed returns reason `resolves_to_private` (not `mx_resolves_to_private`) — domain guard precedence
+- [x] With multiple MX records, a disallowed IP on any exchange (including the highest-priority-number backup) trips the guard
+- [x] `pytest` green
 
 ## Verification Steps
 
@@ -59,3 +53,8 @@ Child of path-unit REQ-023 (brief item 11). Clarified design in UR-003 clarifica
 **Data dependencies:** Reads the normalised MX list built by `_normalise_mx` (src/dns_verify_mcp/resolver.py:322) and the result dict fields `resolves_to_private`/`reason`/`notes` (resolver.py:284-301).
 
 **Service dependencies:** Reuses `_is_disallowed_ip` (src/dns_verify_mcp/resolver.py:85), the injected `ResolverFn` contract (resolver.py:58), and the `_finalise` helper (resolver.py:369); adds a reason constant alongside `_REASON_UNSAFE` (resolver.py:274).
+
+## Outputs
+
+- src/dns_verify_mcp/resolver.py — Added MX-exchange guard after the domain-own-IP guard in `resolve_domain`: loops normalised `mx[].exchange`, resolves A/AAAA via `_gather_addresses`, flags disallowed IPs via `_is_disallowed_ip`; new `_REASON_MX_UNSAFE` (`mx_resolves_to_private`) and note template. Domain guard precedence preserved; transient exchange-lookup failures swallowed.
+- tests/test_resolver.py — Extended `FakeResolver` with a backward-compatible `by_name` override map; added `TestMXExchangeGuard` (4 tests): exchange-private-trip, timeout-swallowed, domain-guard-precedence, multi-exchange-backup-poisoned.
