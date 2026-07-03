@@ -173,15 +173,26 @@ class FakeResolver:
     ``responses`` maps an rdtype ("MX"/"A"/"AAAA"/"TXT") to either a list of
     records or an exception (class or instance) to raise. A missing rdtype
     defaults to raising NoAnswer (the name exists, no record of that type).
+
+    ``by_name`` optionally overrides ``responses`` for specific queried names
+    (e.g. an MX exchange host distinct from the domain itself) — maps a name
+    to its own rdtype->response dict, checked before falling back to
+    ``responses``. Needed to give a domain's own A/AAAA a different answer
+    than its MX exchange's A/AAAA in the same fake.
     """
 
-    def __init__(self, responses: dict) -> None:
+    def __init__(self, responses: dict, by_name: dict | None = None) -> None:
         self.responses = responses
+        self.by_name = by_name or {}
         self.calls: list[tuple[str, str]] = []
 
     def __call__(self, name: str, rdtype: str):
         self.calls.append((name, rdtype))
-        r = self.responses.get(rdtype, resolver.NoAnswer)
+        overrides = self.by_name.get(name)
+        if overrides is not None and rdtype in overrides:
+            r = overrides[rdtype]
+        else:
+            r = self.responses.get(rdtype, resolver.NoAnswer)
         if isinstance(r, type) and issubclass(r, Exception):
             raise r()
         if isinstance(r, Exception):
@@ -454,6 +465,57 @@ class TestResolvedIPGuard:
         assert r["verdict"] == "mail_ok"
         assert r["resolves_to_private"] is False
         assert r["reason"] == "has_usable_mx"
+
+
+class TestMXExchangeGuard:
+    def test_mx_exchange_resolves_to_private_ip_trips_guard(self) -> None:
+        # Domain's own A is public; its MX exchange resolves to a private IP.
+        fake = FakeResolver(
+            {"MX": [(10, "mx.acme.com.")], "A": ["142.250.0.14"]},
+            by_name={"mx.acme.com": {"A": ["10.0.0.5"]}},
+        )
+        r = resolver.check("acme.com", fake, now=_FIXED_NOW)
+        assert r["verdict"] == "unsafe_resolution"
+        assert r["resolves_to_private"] is True
+        assert r["reason"] == "mx_resolves_to_private"
+        assert "mx.acme.com" in r["notes"]
+        assert "10.0.0.5" in r["notes"]
+
+    def test_mx_exchange_lookup_timeout_is_swallowed(self) -> None:
+        # A transient failure resolving the exchange never downgrades the
+        # verdict — mirrors _gather_addresses' advisory rule.
+        fake = FakeResolver(
+            {"MX": [(10, "mx.acme.com.")], "A": ["142.250.0.14"]},
+            by_name={"mx.acme.com": {"A": resolver.Timeout}},
+        )
+        r = resolver.check("acme.com", fake, now=_FIXED_NOW)
+        assert r["verdict"] == "mail_ok"
+        assert r["resolves_to_private"] is False
+        assert r["reason"] == "has_usable_mx"
+
+    def test_domain_own_ip_private_wins_over_mx_guard(self) -> None:
+        # Domain guard runs first and wins: reason stays resolves_to_private,
+        # and the exchange is never even queried (guard short-circuits).
+        fake = FakeResolver({"MX": [(10, "mx.acme.com.")], "A": ["10.0.0.5"]})
+        r = resolver.check("acme.com", fake, now=_FIXED_NOW)
+        assert r["verdict"] == "unsafe_resolution"
+        assert r["reason"] == "resolves_to_private"
+        assert ("mx.acme.com", "A") not in fake.calls
+
+    def test_mx_exchange_guard_trips_on_backup_exchange(self) -> None:
+        # Multiple exchanges; only the higher-priority-number backup is
+        # poisoned. The guard must still trip.
+        fake = FakeResolver(
+            {"MX": [(10, "primary.acme.com."), (20, "backup.acme.com.")], "A": ["142.250.0.14"]},
+            by_name={
+                "primary.acme.com": {"A": ["1.2.3.4"]},
+                "backup.acme.com": {"A": ["192.168.1.5"]},
+            },
+        )
+        r = resolver.check("acme.com", fake, now=_FIXED_NOW)
+        assert r["verdict"] == "unsafe_resolution"
+        assert r["reason"] == "mx_resolves_to_private"
+        assert "backup.acme.com" in r["notes"]
 
 
 class TestReasonPerVerdict:
