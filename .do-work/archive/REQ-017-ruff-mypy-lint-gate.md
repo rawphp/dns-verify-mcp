@@ -1,19 +1,13 @@
 # REQ-017: Add ruff + mypy config and bring codebase to zero findings
 
-<!-- claimed-start -->
-**Claimed by:** Toms-MacBook-Pro.local.42298
-**Claimed at:** 2026-07-03T23:44:58Z
-**Heartbeat:** 2026-07-03T23:44:58Z
-<!-- claimed-end -->
-
 **UR:** UR-003
-**Status:** in-progress
+**Status:** done
 **Created:** 2026-07-04
 **Layer:** none
 **Entry point:**
 **Terminal state:**
 **Parent:**
-**Closure proof:**
+**Closure proof:** checkpoint_log:passed commit:7cfa193
 **Criteria approved:** agent-drafted
 **Priority:** 2
 **Size:** M
@@ -36,10 +30,10 @@ Brief item 7: "No enforced lint/type gate. Add ruff + mypy config and run in CI.
 
 ## Acceptance Criteria
 
-- [ ] `pyproject.toml` contains `[tool.ruff]`/`[tool.ruff.lint]` and `[tool.mypy]` sections, and `dev` extras include `ruff` and `mypy`
-- [ ] `ruff check .` exits 0 with zero findings
-- [ ] `mypy src` exits 0 with zero errors
-- [ ] `pytest` remains green — no behaviour change from lint/type fixes
+- [x] `pyproject.toml` contains `[tool.ruff]`/`[tool.ruff.lint]` and `[tool.mypy]` sections, and `dev` extras include `ruff` and `mypy`
+- [x] `ruff check .` exits 0 with zero findings
+- [x] `mypy src` exits 0 with zero errors
+- [x] `pytest` remains green — no behaviour change from lint/type fixes
 
 ## Verification Steps
 
@@ -51,3 +45,11 @@ Brief item 7: "No enforced lint/type gate. Add ruff + mypy config and run in CI.
    - Expected: exit 0, "Success: no issues found"
 3. **test** `pytest`
    - Expected: full suite green (handoff: lint/type refactors → unchanged runtime behaviour)
+
+## Outputs
+
+- pyproject.toml — Added `[tool.ruff]`/`[tool.ruff.lint]` (E,F,W,I,UP,B; line-length 100; target py310) and `[tool.mypy]` (python 3.10, disallow_untyped_defs, warn_unused_ignores, `ignore_missing_imports` for `fastmcp.*`); added `ruff`/`mypy` to dev extras.
+- src/dns_verify_mcp/resolver.py — Fixed lint/type findings in code (import ordering, PEP 604 unions, type annotations, None-narrowing); behaviour-preserving.
+- src/dns_verify_mcp/server.py — raise-from (B904), batch-warming None-narrowing, `http_asgi_app` return annotation, TYPE_CHECKING httpx import; behaviour-preserving.
+- tests/test_resolver.py — E501 line wraps + import ordering.
+- tests/test_server.py — E501 line wrap.
