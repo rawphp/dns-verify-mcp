@@ -264,6 +264,11 @@ _NOTE_UNSAFE = (
     "[{ips}] — looks internal / split-horizon, not a real external mail target. "
     "Do not send; flag as internal/suspicious."
 )
+_NOTE_MX_UNSAFE = (
+    "MX exchange resolves to a disallowed (private/loopback/link-local/reserved) "
+    "IP [{offenders}] — mail would route to an internal/split-horizon host. "
+    "Do not send; flag as internal/suspicious."
+)
 
 # Stable machine-readable reason codes, one per verdict/skip path, so callers can
 # branch on cause without parsing the free-text error/notes.
@@ -272,6 +277,7 @@ _REASON_NULL_MX = "null_mx"
 _REASON_NO_MX = "no_mx"
 _REASON_NXDOMAIN = "nxdomain"
 _REASON_UNSAFE = "resolves_to_private"
+_REASON_MX_UNSAFE = "mx_resolves_to_private"
 _REASON_TIMEOUT = "timeout"
 _REASON_SERVFAIL = "servfail"
 
@@ -435,6 +441,29 @@ def resolve_domain(
             "unsafe_resolution",
             _NOTE_UNSAFE.format(ips=", ".join(disallowed)),
             _REASON_UNSAFE,
+        )
+
+    # --- MX-exchange guard: every published exchange must resolve to a public
+    #     IP too, or mail would route to an internal/split-horizon host even
+    #     though the domain's own A/AAAA are public. Runs only once the
+    #     domain's own guard above has passed. Transient exchange-lookup
+    #     failures are swallowed by _gather_addresses (advisory), mirroring
+    #     the domain-level rule: an exchange that fails to resolve never
+    #     downgrades the verdict.
+    exchange_hits = []
+    for mx_entry in mx:
+        exchange = mx_entry["exchange"]
+        ex_a, ex_aaaa, _ = _gather_addresses(exchange, resolver_fn)
+        for ip in ex_a + ex_aaaa:
+            if _is_disallowed_ip(ip):
+                exchange_hits.append(f"{exchange}->{ip}")
+    if exchange_hits:
+        result["resolves_to_private"] = True
+        return _finalise(
+            result,
+            "unsafe_resolution",
+            _NOTE_MX_UNSAFE.format(offenders=", ".join(exchange_hits)),
+            _REASON_MX_UNSAFE,
         )
 
     # --- verdict -----------------------------------------------------------
