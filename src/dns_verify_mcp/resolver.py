@@ -291,6 +291,7 @@ def _base_result(domain: str | None, resolver_label: str, checked_at: str) -> di
         "null_mx": False,
         "mx": [],
         "a": [],
+        "aaaa": [],
         "spf_present": False,
         "resolves_to_private": False,
         "reason": None,
@@ -405,8 +406,9 @@ def resolve_domain(
     # Null MX detected before normalisation.
     if _is_null_mx(mx_raw):
         result["null_mx"] = True
-        a, _aaaa, _ = _gather_addresses(domain, resolver_fn)
+        a, aaaa, _ = _gather_addresses(domain, resolver_fn)
         result["a"] = a
+        result["aaaa"] = aaaa
         result["resolves"] = True  # a published (null) MX record proves the name exists
         result["spf_present"] = _spf_present(domain, resolver_fn)
         return _finalise(result, "null_mx", _NOTE_NULL_MX, _REASON_NULL_MX)
@@ -418,6 +420,7 @@ def resolve_domain(
     # --- A / AAAA: does the name resolve at all? --------------------------
     a, aaaa, resolves = _gather_addresses(domain, resolver_fn)
     result["a"] = a
+    result["aaaa"] = aaaa
     result["resolves"] = resolves or result["has_mx"]
 
     # --- TXT / SPF: advisory ----------------------------------------------
