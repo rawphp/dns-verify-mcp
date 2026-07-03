@@ -1,7 +1,13 @@
 # REQ-021: resolver — populate aaaa in the result dict
 
+<!-- claimed-start -->
+**Claimed by:** Toms-MacBook-Pro.local.15207
+**Claimed at:** 2026-07-03T23:16:00Z
+**Heartbeat:** 2026-07-03T23:16:00Z
+<!-- claimed-end -->
+
 **UR:** UR-003
-**Status:** backlog
+**Status:** in-progress
 **Created:** 2026-07-04
 **Layer:** core
 **Entry point:**
