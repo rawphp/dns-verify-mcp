@@ -1,19 +1,13 @@
 # REQ-014: Add LICENSE file and migrate pyproject to SPDX license
 
-<!-- claimed-start -->
-**Claimed by:** Toms-MacBook-Pro.local.27177
-**Claimed at:** 2026-07-03T23:31:20Z
-**Heartbeat:** 2026-07-03T23:31:20Z
-<!-- claimed-end -->
-
 **UR:** UR-003
-**Status:** in-progress
+**Status:** done
 **Created:** 2026-07-04
 **Layer:** none
 **Entry point:**
 **Terminal state:**
 **Parent:**
-**Closure proof:**
+**Closure proof:** checkpoint_log:passed commit:c0aa90c
 **Criteria approved:** agent-drafted
 **Priority:** 2
 **Size:** S
@@ -30,9 +24,9 @@ Brief item 3: "No LICENSE file. pyproject declares MIT but the file doesn't exis
 
 ## Acceptance Criteria
 
-- [ ] `LICENSE` exists at the repo root with the full standard MIT license text and the line `Copyright (c) 2026 Tom Kaczocha`
-- [ ] `pyproject.toml` contains `license = "MIT"` (SPDX string) and no `license = { text = ... }` table form remains
-- [ ] The package still installs: `pip install -e .` succeeds with the migrated metadata
+- [x] `LICENSE` exists at the repo root with the full standard MIT license text and the line `Copyright (c) 2026 Tom Kaczocha`
+- [x] `pyproject.toml` contains `license = "MIT"` (SPDX string) and no `license = { text = ... }` table form remains
+- [x] The package still installs: `pip install -e .` succeeds with the migrated metadata
 
 ## Verification Steps
 
@@ -46,3 +40,8 @@ Brief item 3: "No LICENSE file. pyproject declares MIT but the file doesn't exis
    - Expected: install succeeds with no metadata warnings about the license field
 4. **test** `pytest`
    - Expected: full suite green (no regression)
+
+## Outputs
+
+- LICENSE — Standard full MIT license text with copyright line `Copyright (c) 2026 Tom Kaczocha`.
+- pyproject.toml — Migrated `license` from the deprecated `{ text = "MIT" }` table to the SPDX string `license = "MIT"`.
