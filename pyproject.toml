@@ -7,7 +7,7 @@ name = "dns-verify-mcp"
 version = "0.1.0"
 description = "Passive DNS verification MCP server (pre-send bounce gate) exposing resolve_mx."
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
 # Minimal, auditable dependencies only. NO email-verification SaaS, data broker,
 # or paid API — this tool reads public DNS records and nothing else.
 dependencies = [
