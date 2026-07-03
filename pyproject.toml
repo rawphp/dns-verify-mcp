@@ -6,8 +6,31 @@ build-backend = "hatchling.build"
 name = "dns-verify-mcp"
 version = "0.1.0"
 description = "Passive DNS verification MCP server (pre-send bounce gate) exposing resolve_mx."
+readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
+authors = [
+    { name = "Tom Kaczocha", email = "tomkaczocha@gmail.com" },
+]
+keywords = [
+    "mcp",
+    "model-context-protocol",
+    "dns",
+    "mx",
+    "email-verification",
+    "deliverability",
+    "bounce",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: Name Service (DNS)",
+    "Typing :: Typed",
+]
 # Minimal, auditable dependencies only. NO email-verification SaaS, data broker,
 # or paid API — this tool reads public DNS records and nothing else.
 dependencies = [
@@ -23,6 +46,11 @@ dev = [
 
 [project.scripts]
 dns-verify-mcp = "dns_verify_mcp.server:main"
+
+[project.urls]
+Homepage = "https://github.com/rawphp/dns-verify-mcp"
+Repository = "https://github.com/rawphp/dns-verify-mcp"
+Issues = "https://github.com/rawphp/dns-verify-mcp/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/dns_verify_mcp"]
