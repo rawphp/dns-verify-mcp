@@ -1,7 +1,13 @@
 # REQ-017: Add ruff + mypy config and bring codebase to zero findings
 
+<!-- claimed-start -->
+**Claimed by:** Toms-MacBook-Pro.local.42298
+**Claimed at:** 2026-07-03T23:44:58Z
+**Heartbeat:** 2026-07-03T23:44:58Z
+<!-- claimed-end -->
+
 **UR:** UR-003
-**Status:** backlog
+**Status:** in-progress
 **Created:** 2026-07-04
 **Layer:** none
 **Entry point:**
