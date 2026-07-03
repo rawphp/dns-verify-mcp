@@ -156,6 +156,7 @@ _DOCUMENTED_KEYS = {
     "null_mx",
     "mx",
     "a",
+    "aaaa",
     "spf_present",
     "resolves_to_private",
     "reason",
@@ -194,6 +195,7 @@ class TestVerdicts:
             {
                 "MX": [(10, "aspmx.l.google.com.")],
                 "A": ["142.250.0.0"],
+                "AAAA": ["2607:f8b0::1"],
                 "TXT": ["v=spf1 include:_spf.google.com ~all"],
             }
         )
@@ -204,6 +206,7 @@ class TestVerdicts:
         assert r["resolves"] is True
         assert r["mx"] == [{"priority": 10, "exchange": "aspmx.l.google.com"}]
         assert r["a"] == ["142.250.0.0"]
+        assert r["aaaa"] == ["2607:f8b0::1"]
         assert r["spf_present"] is True
         assert r["input"] == "info@blitzm.com"
         assert r["domain"] == "blitzm.com"
@@ -477,3 +480,70 @@ class TestReasonPerVerdict:
         r = resolver.check("1.2.3.4", FakeResolver({}), now=_FIXED_NOW)
         assert r["verdict"] == "error"
         assert r["reason"] == "invalid_input"
+
+
+# --------------------------------------------------------------------------
+# aaaa field surfaced in output (REQ-021)
+# --------------------------------------------------------------------------
+
+
+class TestAAAAField:
+    def test_aaaa_populated_on_mail_ok(self) -> None:
+        fake = FakeResolver(
+            {"MX": [(10, "mx.a.io.")], "A": ["1.2.3.4"], "AAAA": ["2607:f8b0::1"]}
+        )
+        r = resolver.check("a.io", fake, now=_FIXED_NOW)
+        assert r["verdict"] == "mail_ok"
+        assert r["aaaa"] == ["2607:f8b0::1"]
+
+    def test_aaaa_populated_on_no_mail(self) -> None:
+        fake = FakeResolver(
+            {"MX": resolver.NoAnswer, "A": ["1.2.3.4"], "AAAA": ["2607:f8b0::2"]}
+        )
+        r = resolver.check("a.io", fake, now=_FIXED_NOW)
+        assert r["verdict"] == "no_mail"
+        assert r["aaaa"] == ["2607:f8b0::2"]
+
+    def test_aaaa_populated_on_null_mx(self) -> None:
+        # The null-MX branch previously discarded AAAA (`a, _aaaa, _ = ...`).
+        fake = FakeResolver(
+            {"MX": [(0, ".")], "A": ["1.2.3.4"], "AAAA": ["2001:db8::3"]}
+        )
+        r = resolver.check("a.io", fake, now=_FIXED_NOW)
+        assert r["verdict"] == "null_mx"
+        assert r["aaaa"] == ["2001:db8::3"]
+
+    def test_aaaa_empty_when_resolver_raises_for_aaaa(self) -> None:
+        fake = FakeResolver(
+            {"MX": [(10, "mx.a.io.")], "A": ["1.2.3.4"], "AAAA": resolver.Timeout}
+        )
+        r = resolver.check("a.io", fake, now=_FIXED_NOW)
+        assert r["verdict"] == "mail_ok"
+        assert r["aaaa"] == []
+
+    def test_aaaa_empty_on_skipped_input(self) -> None:
+        r = resolver.check("foo.onion", FakeResolver({}), now=_FIXED_NOW)
+        assert r["verdict"] == "error"
+        assert r["aaaa"] == []
+
+    def test_aaaa_empty_on_dead_domain(self) -> None:
+        fake = FakeResolver({"MX": resolver.NXDomain})
+        r = resolver.check("nonexistent-xyz.com", fake, now=_FIXED_NOW)
+        assert r["verdict"] == "dead_domain"
+        assert r["aaaa"] == []
+
+    def test_aaaa_empty_on_error(self) -> None:
+        fake = FakeResolver({"MX": resolver.Timeout})
+        r = resolver.check("a.io", fake, now=_FIXED_NOW)
+        assert r["verdict"] == "error"
+        assert r["aaaa"] == []
+
+    def test_aaaa_survives_cache_round_trip(self) -> None:
+        fake = FakeResolver(
+            {"MX": [(10, "mx.a.io.")], "A": ["1.2.3.4"], "AAAA": ["2001:db8::4"]}
+        )
+        cache = resolver.TTLCache(ttl_seconds=300, clock=_FakeClock(0.0))
+        r1 = resolver.check("info@a.io", fake, now=_FIXED_NOW, cache=cache)
+        r2 = resolver.check("a.io", fake, now=_FIXED_NOW, cache=cache)
+        assert r1["aaaa"] == ["2001:db8::4"]
+        assert r2["aaaa"] == ["2001:db8::4"]  # cached copy preserves aaaa too

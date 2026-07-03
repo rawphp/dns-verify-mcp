@@ -16,7 +16,7 @@ _PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 _DOCUMENTED_KEYS = {
     "input", "domain", "verdict", "resolves", "has_mx", "null_mx", "mx", "a",
-    "spf_present", "resolves_to_private", "reason", "resolver", "checked_at",
+    "aaaa", "spf_present", "resolves_to_private", "reason", "resolver", "checked_at",
     "error", "notes",
 }
 
