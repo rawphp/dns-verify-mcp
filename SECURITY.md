@@ -43,6 +43,25 @@ configuration may have been exposed, rotate `DNS_VERIFY_TOKEN` immediately and
 treat the deployment as compromised until you've confirmed no unauthorized
 requests were served.
 
+### Bearer token comparison
+
+HTTP-mode auth is `fastmcp.server.auth.providers.jwt.StaticTokenVerifier`
+(`fastmcp==3.4.2`, pinned by `fastmcp>=3.4,<4`), wired in
+`apply_http_auth` (`src/dns_verify_mcp/server.py`). Its `verify_token`
+compares the presented token with a **dict-key lookup** —
+`token_data = self.tokens.get(token)` — not a plain `==` string
+comparison. A dict lookup hashes the full input via CPython's
+SipHash-based `str.__hash__`, which is seeded per-process from
+`PYTHONHASHSEED` (randomized by default). This defeats the classic
+byte-at-a-time timing attack that targets naive `==`/early-exit string
+comparisons, because an attacker cannot use partial-match timing to infer
+the correct token one byte at a time — the hash (and therefore the
+lookup's timing profile) does not vary predictably with how many leading
+bytes of a guess are correct. **Conclusion: safe as-is** — no
+`secrets.compare_digest` wrapper was added; this note documents the
+verification for future reviewers rather than a mitigation applied in
+this package.
+
 ## Supported versions
 
 Only the latest published release on PyPI receives security fixes. There is
