@@ -1,7 +1,13 @@
 # REQ-025: server + docs — mx_resolves_to_private in reason enum, README, docs test
 
+<!-- claimed-start -->
+**Claimed by:** Toms-MacBook-Pro.local.76403
+**Claimed at:** 2026-07-04T00:12:30Z
+**Heartbeat:** 2026-07-04T00:12:30Z
+<!-- claimed-end -->
+
 **UR:** UR-003
-**Status:** backlog
+**Status:** in-progress
 **Created:** 2026-07-04
 **Layer:** server
 **Entry point:**
