@@ -1,7 +1,13 @@
 # REQ-023: Path — MX-exchange resolution guard
 
+<!-- claimed-start -->
+**Claimed by:** Toms-MacBook-Pro.local.79858
+**Claimed at:** 2026-07-04T00:16:41Z
+**Heartbeat:** 2026-07-04T00:16:41Z
+<!-- claimed-end -->
+
 **UR:** UR-003
-**Status:** backlog
+**Status:** in-progress
 **Created:** 2026-07-04
 **Layer:** none
 **Entry point:** MCP client calls `resolve_mx` on a domain whose MX exchange host resolves to a private/disallowed IP
