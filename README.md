@@ -33,7 +33,7 @@ Branch on the single `verdict` field:
 | `null_mx` | RFC 7505 null MX (`0 .`) — domain explicitly refuses mail | do not send; push to enrichment queue |
 | `no_mail` | domain resolves (A/AAAA) but publishes no MX | do not send (bounce risk); push to enrichment queue |
 | `dead_domain` | NXDOMAIN — domain does not exist in DNS | strong dead-lead signal; flag / move to Lost |
-| `unsafe_resolution` | domain resolves to a private/loopback/link-local/reserved IP (e.g. `10.0.0.5`, `169.254.169.254`) — looks internal / split-horizon | do not send; flag as internal/suspicious (`resolves_to_private: true`) |
+| `unsafe_resolution` | domain (or one of its MX exchange hosts) resolves to a private/loopback/link-local/reserved IP (e.g. `10.0.0.5`, `169.254.169.254`) — looks internal / split-horizon | do not send; flag as internal/suspicious (`resolves_to_private: true`) |
 | `error` | timeout, SERVFAIL, or malformed/skipped input | **unverified** — retry or check manually; NOT a pass and NOT a fail |
 
 ### Reason codes
@@ -47,6 +47,7 @@ Every result also carries a stable machine `reason` code so a caller can branch 
 | `no_mx` | verdict `no_mail` |
 | `nxdomain` | verdict `dead_domain` |
 | `resolves_to_private` | verdict `unsafe_resolution` |
+| `mx_resolves_to_private` | verdict `unsafe_resolution` triggered by an MX exchange host resolving to a disallowed IP |
 | `reserved_name` | skipped: `localhost`, reserved TLD/SLD, single-label name |
 | `invalid_input` | skipped: IP literal, empty, or malformed input |
 | `timeout` | error: the DNS query timed out |

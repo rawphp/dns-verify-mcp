@@ -54,6 +54,7 @@ def test_readme_documents_reason_codes_and_private_flag() -> None:
     assert "### Reason codes" in readme
     for code in (
         "has_usable_mx", "no_mx", "nxdomain", "resolves_to_private",
+        "mx_resolves_to_private",
         "reserved_name", "invalid_input", "timeout", "servfail",
     ):
         assert f"`{code}`" in readme

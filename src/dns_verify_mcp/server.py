@@ -53,16 +53,18 @@ def resolve_mx(input: str) -> dict:  # noqa: A002 - `input` matches the document
     - ``dead_domain``        — NXDOMAIN; the domain does not exist in DNS. Strong
       signal the lead is dead.
     - ``unsafe_resolution``  — the domain resolves to a private / loopback /
-      link-local / reserved IP (e.g. ``10.0.0.5``, ``169.254.169.254``). Looks
-      internal / split-horizon, not a real external mail target. Do not send;
-      flag as internal/suspicious. The ``resolves_to_private`` boolean is true.
+      link-local / reserved IP (e.g. ``10.0.0.5``, ``169.254.169.254``), OR one
+      of its MX exchange hosts does. Looks internal / split-horizon, not a real
+      external mail target. Do not send; flag as internal/suspicious. The
+      ``resolves_to_private`` boolean is true.
     - ``error``              — timeout / SERVFAIL / malformed or skipped input.
       Treat as UNVERIFIED: retry or check manually. NOT a pass and NOT a fail.
 
     Every result also carries a machine ``reason`` code (``has_usable_mx``,
     ``null_mx``, ``no_mx``, ``nxdomain``, ``resolves_to_private``,
-    ``reserved_name``, ``invalid_input``, ``timeout``, ``servfail``) so you can
-    branch on cause without parsing the free-text ``error``/``notes``.
+    ``mx_resolves_to_private``, ``reserved_name``, ``invalid_input``,
+    ``timeout``, ``servfail``) so you can branch on cause without parsing the
+    free-text ``error``/``notes``.
 
     MX proves the domain accepts mail, not that a specific mailbox exists — a
     named-contact / non-generic-local-part check remains the caller's job.
