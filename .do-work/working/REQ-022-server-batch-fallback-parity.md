@@ -1,7 +1,13 @@
 # REQ-022: server — batch error-fallback dict schema parity (aaaa, reason, resolves_to_private)
 
+<!-- claimed-start -->
+**Claimed by:** Toms-MacBook-Pro.local.58623
+**Claimed at:** 2026-07-04T00:02:52Z
+**Heartbeat:** 2026-07-04T00:02:52Z
+<!-- claimed-end -->
+
 **UR:** UR-003
-**Status:** backlog
+**Status:** in-progress
 **Created:** 2026-07-04
 **Layer:** server
 **Entry point:**
