@@ -1,7 +1,13 @@
 # REQ-020: Path — IPv6 (aaaa) surfaced in every result
 
+<!-- claimed-start -->
+**Claimed by:** Toms-MacBook-Pro.local.64772
+**Claimed at:** 2026-07-04T00:07:46Z
+**Heartbeat:** 2026-07-04T00:07:46Z
+<!-- claimed-end -->
+
 **UR:** UR-003
-**Status:** backlog
+**Status:** in-progress
 **Created:** 2026-07-04
 **Layer:** none
 **Entry point:** MCP client calls the `resolve_mx` or `resolve_mx_batch` tool (src/dns_verify_mcp/server.py)
