@@ -1,7 +1,13 @@
 # REQ-028: PyPI trusted-publishing release workflow
 
+<!-- claimed-start -->
+**Claimed by:** Toms-MacBook-Pro.local.95679
+**Claimed at:** 2026-07-04T00:37:15Z
+**Heartbeat:** 2026-07-04T00:37:15Z
+<!-- claimed-end -->
+
 **UR:** UR-003
-**Status:** backlog
+**Status:** in-progress
 **Created:** 2026-07-04
 **Layer:** none
 **Entry point:**
