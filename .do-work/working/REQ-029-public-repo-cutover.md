@@ -1,7 +1,13 @@
 # REQ-029: Path — public repo cutover (clean history, GitHub, PyPI, listings)
 
+<!-- claimed-start -->
+**Claimed by:** Toms-MacBook-Pro.local.99061
+**Claimed at:** 2026-07-04T00:41:23Z
+**Heartbeat:** 2026-07-04T00:41:23Z
+<!-- claimed-end -->
+
 **UR:** UR-003
-**Status:** backlog
+**Status:** in-progress
 **Created:** 2026-07-04
 **Layer:** none
 **Entry point:** A visitor opens https://github.com/rawphp/dns-verify-mcp or runs `pip install dns-verify-mcp`
