@@ -1,19 +1,13 @@
 # REQ-027: Verify bearer-token compare is constant-time; document or fix
 
-<!-- claimed-start -->
-**Claimed by:** Toms-MacBook-Pro.local.91682
-**Claimed at:** 2026-07-04T00:31:09Z
-**Heartbeat:** 2026-07-04T00:31:09Z
-<!-- claimed-end -->
-
 **UR:** UR-003
-**Status:** in-progress
+**Status:** done
 **Created:** 2026-07-04
 **Layer:** server
 **Entry point:**
 **Terminal state:**
 **Parent:**
-**Closure proof:**
+**Closure proof:** checkpoint_log:passed commit:c5ced03
 **Criteria approved:** agent-drafted
 **Priority:** 2
 **Size:** M
@@ -35,10 +29,10 @@ Brief item 12: "Verify the bearer compare is constant-time... Minor behind a tun
 
 ## Acceptance Criteria
 
-- [ ] The installed `StaticTokenVerifier` source was actually read and the comparison mechanism identified (quote the relevant line(s) in the REQ closure/commit message)
-- [ ] SECURITY.md contains a "Bearer token comparison" note stating the mechanism, the fastmcp version inspected, and the conclusion (safe as-is, or mitigated in this package)
-- [ ] If (and only if) the compare was a plain string `==`: `apply_http_auth` now uses a timing-safe compare via `secrets.compare_digest`, and a test proves valid-token-accept / invalid-token-reject through the HTTP app
-- [ ] `pytest` green
+- [x] The installed `StaticTokenVerifier` source was actually read and the comparison mechanism identified (quote the relevant line(s) in the REQ closure/commit message)
+- [x] SECURITY.md contains a "Bearer token comparison" note stating the mechanism, the fastmcp version inspected, and the conclusion (safe as-is, or mitigated in this package)
+- [x] If (and only if) the compare was a plain string `==`: `apply_http_auth` now uses a timing-safe compare via `secrets.compare_digest`, and a test proves valid-token-accept / invalid-token-reject through the HTTP app
+- [x] `pytest` green
 
 ## Verification Steps
 
@@ -60,3 +54,7 @@ Brief item 12: "Verify the bearer compare is constant-time... Minor behind a tun
 **Data dependencies:** Reads `DNS_VERIFY_TOKEN` from the environment (src/dns_verify_mcp/server.py:218); writes the SECURITY.md note (file created by REQ-026).
 
 **Service dependencies:** `fastmcp.server.auth.providers.jwt.StaticTokenVerifier` (imported at src/dns_verify_mcp/server.py:183); existing HTTP-auth tests in tests/test_server.py.
+
+## Outputs
+
+- SECURITY.md — Added a "Bearer token comparison" note: verified the installed `fastmcp==3.4.2` `StaticTokenVerifier.verify_token` compares via a dict-key lookup (`self.tokens.get(token)`), not a plain `==`; documents why hash-based lookup (SipHash, PYTHONHASHSEED-randomized) resists the classic byte-at-a-time timing attack, and the conclusion (safe as-is — no code change applied). No `apply_http_auth`/`server.py` change was required.
