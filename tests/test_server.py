@@ -85,6 +85,38 @@ def test_unsafe_resolution_surfaces_through_tool(monkeypatch) -> None:
     assert data["reason"] == "resolves_to_private"
 
 
+def test_mx_exchange_private_surfaces_through_tool(monkeypatch) -> None:
+    # Domain's own A is public; its MX exchange resolves to a private IP.
+    # The exchange guard (REQ-024) must trip through the actual server tool
+    # surface, not just resolver.check() directly — closes REQ-023's path.
+    def backend(name: str, rdtype: str):
+        if name == "acme.com":
+            if rdtype == "MX":
+                return [(10, "mx.acme.com.")]
+            if rdtype == "A":
+                return ["142.250.0.14"]
+            raise resolver.NoAnswer()
+        if name == "mx.acme.com" and rdtype == "A":
+            return ["10.0.0.5"]
+        raise resolver.NoAnswer()
+
+    monkeypatch.setattr(server, "_resolver_fn", backend)
+    monkeypatch.setattr(server, "_resolver_label", "system")
+    monkeypatch.setattr(server, "_cache", None)
+
+    async def run():
+        async with Client(server.app) as client:
+            res = await client.call_tool("resolve_mx", {"input": "user@acme.com"})
+            return res
+
+    res = asyncio.run(run())
+    data = getattr(res, "data", None) or getattr(res, "structured_content", None)
+    assert data["verdict"] == "unsafe_resolution"
+    assert data["resolves_to_private"] is True
+    assert data["reason"] == "mx_resolves_to_private"
+    assert "mx.acme.com" in data["notes"]
+
+
 def test_env_config_defaults_and_doh_selection() -> None:
     assert resolver.config_from_env({}).resolver == "system"
     assert resolver.config_from_env({"DNS_VERIFY_RESOLVER": "doh"}).resolver == "doh"
