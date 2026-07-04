@@ -1,0 +1,20 @@
+run_id: RUN-011
+req: REQ-025
+ur: UR-003
+agent_id: "Toms-MacBook-Pro.local.79382"
+model: "sonnet"
+branch: "req/REQ-025"
+started_at: "2026-07-04T00:16:13Z"
+ended_at: "2026-07-04T00:16:13Z"
+result: "done"
+review_outcome: "passed"
+proof_status: "unproven"
+cost_estimate: "0.25"
+cost_estimate_num: 0.25
+pr_url: ""
+commands:
+  []
+tests:
+  []
+changed_files:
+  []

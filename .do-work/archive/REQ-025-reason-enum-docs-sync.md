@@ -1,19 +1,13 @@
 # REQ-025: server + docs — mx_resolves_to_private in reason enum, README, docs test
 
-<!-- claimed-start -->
-**Claimed by:** Toms-MacBook-Pro.local.76403
-**Claimed at:** 2026-07-04T00:12:30Z
-**Heartbeat:** 2026-07-04T00:12:30Z
-<!-- claimed-end -->
-
 **UR:** UR-003
-**Status:** in-progress
+**Status:** done
 **Created:** 2026-07-04
 **Layer:** server
 **Entry point:**
 **Terminal state:**
 **Parent:** REQ-023
-**Closure proof:**
+**Closure proof:** checkpoint_log:passed commit:26cf69f
 **Criteria approved:** agent-drafted
 **Priority:** 2
 **Size:** S
@@ -34,10 +28,10 @@ Child of path-unit REQ-023. The consumer is another AI agent that branches on do
 
 ## Acceptance Criteria
 
-- [ ] `resolve_mx` docstring lists `mx_resolves_to_private` among the reason codes and its `unsafe_resolution` bullet covers the MX-exchange trigger
-- [ ] README reason-codes table has a `mx_resolves_to_private` row and the verdict table's `unsafe_resolution` row mentions MX exchanges
-- [ ] `test_readme_documents_reason_codes_and_private_flag` asserts `mx_resolves_to_private` and passes
-- [ ] `pytest` green
+- [x] `resolve_mx` docstring lists `mx_resolves_to_private` among the reason codes and its `unsafe_resolution` bullet covers the MX-exchange trigger
+- [x] README reason-codes table has a `mx_resolves_to_private` row and the verdict table's `unsafe_resolution` row mentions MX exchanges
+- [x] `test_readme_documents_reason_codes_and_private_flag` asserts `mx_resolves_to_private` and passes
+- [x] `pytest` green
 
 ## Verification Steps
 
@@ -57,3 +51,9 @@ Child of path-unit REQ-023. The consumer is another AI agent that branches on do
 **Data dependencies:** Documents the reason constant added by REQ-024 in src/dns_verify_mcp/resolver.py (alongside `_REASON_UNSAFE`, resolver.py:274).
 
 **Service dependencies:** Guarded by `tests/test_docs.py::test_readme_documents_reason_codes_and_private_flag` (tests/test_docs.py:51).
+
+## Outputs
+
+- src/dns_verify_mcp/server.py — `resolve_mx` docstring now lists `mx_resolves_to_private` and its `unsafe_resolution` bullet covers the MX-exchange trigger.
+- README.md — Reason-codes table gains an `mx_resolves_to_private` row; the verdict table's `unsafe_resolution` row mentions MX exchange hosts.
+- tests/test_docs.py — `test_readme_documents_reason_codes_and_private_flag` now asserts `mx_resolves_to_private` (docs-drift gate covers the new code).
