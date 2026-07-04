@@ -1,19 +1,13 @@
 # REQ-020: Path — IPv6 (aaaa) surfaced in every result
 
-<!-- claimed-start -->
-**Claimed by:** Toms-MacBook-Pro.local.64772
-**Claimed at:** 2026-07-04T00:07:46Z
-**Heartbeat:** 2026-07-04T00:07:46Z
-<!-- claimed-end -->
-
 **UR:** UR-003
-**Status:** in-progress
+**Status:** done
 **Created:** 2026-07-04
 **Layer:** none
 **Entry point:** MCP client calls the `resolve_mx` or `resolve_mx_batch` tool (src/dns_verify_mcp/server.py)
 **Terminal state:** Every returned result object — single call, batch item, and batch error-fallback — contains an `aaaa` field listing the domain's IPv6 addresses, and the README result schema documents it
 **Parent:**
-**Closure proof:**
+**Closure proof:** checkpoint_log:passed commit:e69c5be
 **Criteria approved:** agent-drafted
 **Priority:** 2
 **Size:** S
@@ -30,9 +24,9 @@ Brief item 10: "Surface IPv6 in output. The `a` field is IPv4-only; AAAA is used
 
 ## Acceptance Criteria
 
-- [ ] README result schema example includes an `aaaa` field consistent with the surrounding example (gmail.com after REQ-019, blitzm.com if REQ-019 hasn't landed yet)
-- [ ] End-to-end check passes: calling `resolver.check` with a fake resolver returning AAAA records yields a result dict whose `aaaa` field carries those addresses
-- [ ] `pytest` green
+- [x] README result schema example includes an `aaaa` field consistent with the surrounding example (gmail.com after REQ-019, blitzm.com if REQ-019 hasn't landed yet)
+- [x] End-to-end check passes: calling `resolver.check` with a fake resolver returning AAAA records yields a result dict whose `aaaa` field carries those addresses
+- [x] `pytest` green
 
 ## Verification Steps
 
@@ -50,3 +44,7 @@ r = resolver.check('gmail.com', fake)
 assert r['aaaa'] == ['2606:2800:220:1::1'], r
 print('aaaa flows end-to-end')"` (handoff: resolver dict → tool result surface)
    - Expected: prints `aaaa flows end-to-end`
+
+## Outputs
+
+- README.md — Result-schema JSON example now documents the `aaaa` field (`"aaaa": ["2607:f8b0:4023:c06::1a"]`), consistent with the gmail.com example. Closes the IPv6 path-unit: single-call, batch-item, and batch-error-fallback results all carry `aaaa` (REQ-021/REQ-022) and it is now documented end-to-end.
