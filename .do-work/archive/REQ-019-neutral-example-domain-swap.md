@@ -1,19 +1,13 @@
 # REQ-019: Replace blitzm.com with gmail.com in docs and tests
 
-<!-- claimed-start -->
-**Claimed by:** Toms-MacBook-Pro.local.54427
-**Claimed at:** 2026-07-03T23:57:53Z
-**Heartbeat:** 2026-07-03T23:57:53Z
-<!-- claimed-end -->
-
 **UR:** UR-003
-**Status:** in-progress
+**Status:** done
 **Created:** 2026-07-04
 **Layer:** none
 **Entry point:**
 **Terminal state:**
 **Parent:**
-**Closure proof:**
+**Closure proof:** checkpoint_log:passed commit:19bdb6e
 **Criteria approved:** agent-drafted
 **Priority:** 2
 **Size:** S
@@ -32,10 +26,10 @@ Brief item 9: "Example domain is a real company. README/schema use blitzm.com (i
 
 ## Acceptance Criteria
 
-- [ ] No `blitzm` string remains in README.md or tests/
-- [ ] README schema example uses `info@gmail.com` / `gmail.com` and remains internally consistent (mx/notes fields plausible)
-- [ ] `pytest` green — all swapped tests still pass against their fake resolvers
-- [ ] Before committing, run the pre-commit grep: `grep -rniE 'blitzm' README.md tests/ src/ examples/` and confirm every remaining match is intentional (e.g. inside historical text, changelog entries, or migration prose where the legacy form must be preserved).
+- [x] No `blitzm` string remains in README.md or tests/
+- [x] README schema example uses `info@gmail.com` / `gmail.com` and remains internally consistent (mx/notes fields plausible)
+- [x] `pytest` green — all swapped tests still pass against their fake resolvers
+- [x] Before committing, run the pre-commit grep: `grep -rniE 'blitzm' README.md tests/ src/ examples/` and confirm every remaining match is intentional (e.g. inside historical text, changelog entries, or migration prose where the legacy form must be preserved).
 
 ## Verification Steps
 
@@ -47,3 +41,8 @@ Brief item 9: "Example domain is a real company. README/schema use blitzm.com (i
    - Expected: prints `clean` — zero matches
 3. **runtime** Run `grep -rniE 'blitzm' .` (excluding .do-work and .git). For each match, decide: intentional (historical/migration/changelog context) or unintended substitution target. List intentional matches explicitly. Only proceed with commit if all matches are accounted for.
    - Expected: only .do-work-internal references remain (UR briefs quote the old value verbatim — intentional; .do-work is excluded from the public repo by REQ-029)
+
+## Outputs
+
+- README.md — Swapped the result-schema example from `info@blitzm.com`/`blitzm.com` to `info@gmail.com`/`gmail.com`, with a consistent gmail MX exchange (`gmail-smtp-in.l.google.com`).
+- tests/test_resolver.py — Swapped `blitzm.com`/`Blitzm.COM` fixtures to `gmail.com`/`Gmail.COM` across normalisation and fake-resolver tests.
