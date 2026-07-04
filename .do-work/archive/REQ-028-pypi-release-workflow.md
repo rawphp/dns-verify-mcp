@@ -1,19 +1,13 @@
 # REQ-028: PyPI trusted-publishing release workflow
 
-<!-- claimed-start -->
-**Claimed by:** Toms-MacBook-Pro.local.95679
-**Claimed at:** 2026-07-04T00:37:15Z
-**Heartbeat:** 2026-07-04T00:37:15Z
-<!-- claimed-end -->
-
 **UR:** UR-003
-**Status:** in-progress
+**Status:** done
 **Created:** 2026-07-04
 **Layer:** none
 **Entry point:**
 **Terminal state:**
 **Parent:**
-**Closure proof:**
+**Closure proof:** checkpoint_log:passed commit:7408b01
 **Criteria approved:** agent-drafted
 **Priority:** 2
 **Size:** S
@@ -34,9 +28,9 @@ Brief item 13 + clarification: "Trusted publishing via CI — publishing = pushi
 
 ## Acceptance Criteria
 
-- [ ] `.github/workflows/release.yml` exists, is valid YAML, triggers on `v*` tags, builds sdist+wheel with `python -m build`, and publishes via `pypa/gh-action-pypi-publish`
-- [ ] The publish job declares `id-token: write` permission and references no secret token
-- [ ] A local `python -m build` of the package succeeds (proves the workflow's build step will work)
+- [x] `.github/workflows/release.yml` exists, is valid YAML, triggers on `v*` tags, builds sdist+wheel with `python -m build`, and publishes via `pypa/gh-action-pypi-publish`
+- [x] The publish job declares `id-token: write` permission and references no secret token
+- [x] A local `python -m build` of the package succeeds (proves the workflow's build step will work)
 
 ## Verification Steps
 
@@ -48,3 +42,7 @@ Brief item 13 + clarification: "Trusted publishing via CI — publishing = pushi
    - Expected: sdist and wheel produced in dist/ without errors
 3. **test** `pytest`
    - Expected: full suite green
+
+## Outputs
+
+- .github/workflows/release.yml — GitHub Actions release workflow triggered on `v*` tags: build job (checkout, setup-python, `python -m build` sdist+wheel, upload-artifact) + publish job (download-artifact, `pypa/gh-action-pypi-publish@release/v1`) with `permissions: id-token: write` and `environment: pypi`. PyPI Trusted Publishing (OIDC) — no stored token/secret anywhere.
