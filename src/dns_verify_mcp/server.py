@@ -108,21 +108,14 @@ async def resolve_mx_batch(items: list[str], concurrency: int = 10) -> list[dict
                 )
             except Exception as exc:  # noqa: BLE001 - one bad item must not sink the batch
                 logger.warning("resolve_mx_batch: item %r failed: %s", raw, exc)
-                return {
-                    "input": raw,
-                    "domain": None,
-                    "verdict": "error",
-                    "resolves": False,
-                    "has_mx": False,
-                    "null_mx": False,
-                    "mx": [],
-                    "a": [],
-                    "spf_present": False,
-                    "resolver": _resolver_label,
-                    "checked_at": resolver._utc_now_iso(),
-                    "error": str(exc),
-                    "notes": resolver._NOTE_UNVERIFIED,
-                }
+                # Build via _base_result — the single source of truth for the
+                # result-dict shape — so this fallback never drifts from a
+                # normal result's key set (aaaa, reason, resolves_to_private).
+                fallback = resolver._base_result(None, _resolver_label, resolver._utc_now_iso())
+                fallback["input"] = raw
+                fallback["error"] = str(exc)
+                fallback["notes"] = resolver._NOTE_UNVERIFIED
+                return fallback
 
     # Warm the shared cache once per unique resolvable domain so concurrent
     # duplicates resolve to a single backend query. Skipped only when no cache

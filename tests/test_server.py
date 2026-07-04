@@ -212,6 +212,32 @@ def test_batch_isolates_per_item_errors(monkeypatch) -> None:
     assert [r["verdict"] for r in res] == ["mail_ok", "error", "mail_ok"]
 
 
+def test_batch_fallback_dict_matches_normal_result_schema(monkeypatch) -> None:
+    # Force the outer `except` branch in resolve_mx_batch's per-item worker by
+    # making resolver.check itself raise (distinct from a DNS-layer error like
+    # Timeout/NoAnswer, which resolver.check already handles internally).
+    monkeypatch.setattr(server, "_resolver_label", "system")
+    monkeypatch.setattr(server, "_cache", None)
+
+    def raising_check(*args, **kwargs):
+        raise RuntimeError("boom")
+
+    monkeypatch.setattr(resolver, "check", raising_check)
+
+    res = asyncio.run(server.resolve_mx_batch(["bad.io"], concurrency=1))
+
+    assert len(res) == 1
+    item = res[0]
+    # Fallback semantics unchanged.
+    assert item["verdict"] == "error"
+    assert item["error"] == "boom"
+    assert item["input"] == "bad.io"
+    # Full schema parity with a normal result (including aaaa, reason,
+    # resolves_to_private) — a batch consumer must never KeyError on a
+    # failed item.
+    assert set(item.keys()) == _DOCUMENTED_KEYS
+
+
 def test_batch_enforces_overall_cap(monkeypatch) -> None:
     fake = FakeResolver(
         {"MX": resolver.NoAnswer, "A": resolver.NoAnswer, "AAAA": resolver.NoAnswer}
