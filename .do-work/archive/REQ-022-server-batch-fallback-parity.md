@@ -1,19 +1,13 @@
 # REQ-022: server — batch error-fallback dict schema parity (aaaa, reason, resolves_to_private)
 
-<!-- claimed-start -->
-**Claimed by:** Toms-MacBook-Pro.local.58623
-**Claimed at:** 2026-07-04T00:02:52Z
-**Heartbeat:** 2026-07-04T00:02:52Z
-<!-- claimed-end -->
-
 **UR:** UR-003
-**Status:** in-progress
+**Status:** done
 **Created:** 2026-07-04
 **Layer:** server
 **Entry point:**
 **Terminal state:**
 **Parent:** REQ-020
-**Closure proof:**
+**Closure proof:** checkpoint_log:passed commit:561185e
 **Criteria approved:** agent-drafted
 **Priority:** 2
 **Size:** S
@@ -30,10 +24,10 @@ Child of path-unit REQ-020. Ideate Challenger: "the batch-error fallback dict al
 
 ## Acceptance Criteria
 
-- [ ] The batch fallback result's key set is identical to a normal `resolver.check` result's key set (including `aaaa`, `reason`, `resolves_to_private`)
-- [ ] A test exercises the fallback branch and asserts key-set equality against `resolver._base_result`'s keys (plus `input`)
-- [ ] Fallback semantics unchanged: `verdict: "error"`, `error` message set, one bad item never sinks the batch
-- [ ] `pytest` green
+- [x] The batch fallback result's key set is identical to a normal `resolver.check` result's key set (including `aaaa`, `reason`, `resolves_to_private`)
+- [x] A test exercises the fallback branch and asserts key-set equality against `resolver._base_result`'s keys (plus `input`)
+- [x] Fallback semantics unchanged: `verdict: "error"`, `error` message set, one bad item never sinks the batch
+- [x] `pytest` green
 
 ## Verification Steps
 
@@ -51,3 +45,8 @@ Child of path-unit REQ-020. Ideate Challenger: "the batch-error fallback dict al
 **Data dependencies:** Mirrors the result-dict shape defined by `resolver._base_result` (src/dns_verify_mcp/resolver.py:284); reads `_resolver_label` and `resolver._utc_now_iso` (server.py:120-121).
 
 **Service dependencies:** Extends `resolve_mx_batch`'s existing error isolation (src/dns_verify_mcp/server.py:102-124); no new modules.
+
+## Outputs
+
+- src/dns_verify_mcp/server.py — Rebuilt `resolve_mx_batch`'s per-item error-fallback dict via `resolver._base_result(...)` (single source of truth), giving it full schema parity (adds `aaaa`, `reason`, `resolves_to_private`); fallback semantics unchanged (verdict `error`, error message set, one bad item never sinks the batch).
+- tests/test_server.py — Added `test_batch_fallback_dict_matches_normal_result_schema` (forces the fallback branch, asserts its key set equals the documented/normal-result key set).
