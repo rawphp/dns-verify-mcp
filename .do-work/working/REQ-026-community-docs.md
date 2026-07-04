@@ -1,7 +1,13 @@
 # REQ-026: Add CHANGELOG.md, CONTRIBUTING.md, SECURITY.md
 
+<!-- claimed-start -->
+**Claimed by:** Toms-MacBook-Pro.local.86800
+**Claimed at:** 2026-07-04T00:24:46Z
+**Heartbeat:** 2026-07-04T00:24:46Z
+<!-- claimed-end -->
+
 **UR:** UR-003
-**Status:** backlog
+**Status:** in-progress
 **Created:** 2026-07-04
 **Layer:** none
 **Entry point:**
