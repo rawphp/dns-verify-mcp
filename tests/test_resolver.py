@@ -13,14 +13,14 @@ from dns_verify_mcp import resolver
 
 class TestNormalise:
     def test_url_with_userinfo_scheme_and_case(self) -> None:
-        n = resolver.normalise("HTTPS://Info@Blitzm.COM/")
+        n = resolver.normalise("HTTPS://Info@Gmail.COM/")
         assert not n.skipped
-        assert n.domain == "blitzm.com"
+        assert n.domain == "gmail.com"
 
     def test_bare_domain_unchanged(self) -> None:
-        n = resolver.normalise("blitzm.com")
+        n = resolver.normalise("gmail.com")
         assert not n.skipped
-        assert n.domain == "blitzm.com"
+        assert n.domain == "gmail.com"
 
     def test_email_last_at_lowercase_trailing_dot(self) -> None:
         n = resolver.normalise("user@sub.EXAMPLE-corp.io.")
@@ -28,9 +28,9 @@ class TestNormalise:
         assert n.domain == "sub.example-corp.io"
 
     def test_surrounding_whitespace_stripped(self) -> None:
-        n = resolver.normalise("   blitzm.com \t")
+        n = resolver.normalise("   gmail.com \t")
         assert not n.skipped
-        assert n.domain == "blitzm.com"
+        assert n.domain == "gmail.com"
 
     def test_idn_converted_to_punycode(self) -> None:
         n = resolver.normalise("münchen.de")
@@ -209,7 +209,7 @@ class TestVerdicts:
                 "TXT": ["v=spf1 include:_spf.google.com ~all"],
             }
         )
-        r = resolver.check("info@blitzm.com", fake, now=_FIXED_NOW)
+        r = resolver.check("info@gmail.com", fake, now=_FIXED_NOW)
         assert r["verdict"] == "mail_ok"
         assert r["has_mx"] is True
         assert r["null_mx"] is False
@@ -218,8 +218,8 @@ class TestVerdicts:
         assert r["a"] == ["142.250.0.0"]
         assert r["aaaa"] == ["2607:f8b0::1"]
         assert r["spf_present"] is True
-        assert r["input"] == "info@blitzm.com"
-        assert r["domain"] == "blitzm.com"
+        assert r["input"] == "info@gmail.com"
+        assert r["domain"] == "gmail.com"
         assert r["checked_at"] == "2026-07-04T09:12:00Z"
         assert r["error"] is None
         assert r["reason"] == "has_usable_mx"
@@ -229,14 +229,14 @@ class TestVerdicts:
         # A single "0 ." record is the RFC 7505 null MX. Stripping the trailing
         # dot must NOT erase the signal.
         fake = FakeResolver({"MX": [(0, ".")], "A": ["1.2.3.4"]})
-        r = resolver.check("blitzm.com", fake, now=_FIXED_NOW)
+        r = resolver.check("gmail.com", fake, now=_FIXED_NOW)
         assert r["verdict"] == "null_mx"
         assert r["null_mx"] is True
         assert r["has_mx"] is False
 
     def test_no_mail_when_a_resolves_but_no_mx(self) -> None:
         fake = FakeResolver({"MX": resolver.NoAnswer, "A": ["1.2.3.4"]})
-        r = resolver.check("blitzm.com", fake, now=_FIXED_NOW)
+        r = resolver.check("gmail.com", fake, now=_FIXED_NOW)
         assert r["verdict"] == "no_mail"
         assert r["has_mx"] is False
         assert r["resolves"] is True
@@ -251,7 +251,7 @@ class TestVerdicts:
 
     def test_error_on_timeout_returns_dict_not_raise(self) -> None:
         fake = FakeResolver({"MX": resolver.Timeout})
-        r = resolver.check("blitzm.com", fake, now=_FIXED_NOW)
+        r = resolver.check("gmail.com", fake, now=_FIXED_NOW)
         assert isinstance(r, dict)
         assert r["verdict"] == "error"
         assert r["error"]
@@ -352,7 +352,7 @@ class TestDoHBackend:
                 name, rdtype, url="https://dns.google/resolve", client=client
             )
 
-        r = resolver.check("blitzm.com", fn, resolver_label="doh", now=_FIXED_NOW)
+        r = resolver.check("gmail.com", fn, resolver_label="doh", now=_FIXED_NOW)
         assert r["verdict"] == "mail_ok"
         assert r["mx"] == [{"priority": 10, "exchange": "aspmx.l.google.com"}]
 
@@ -376,7 +376,7 @@ class TestDoHBackend:
 
         client = _doh_client(handler)
         with pytest.raises(resolver.Timeout):
-            resolver.doh_resolver_fn("blitzm.com", "MX", url="https://x/resolve", client=client)
+            resolver.doh_resolver_fn("gmail.com", "MX", url="https://x/resolve", client=client)
 
 
 class _FakeClock:

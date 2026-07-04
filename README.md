@@ -56,13 +56,13 @@ Every result also carries a stable machine `reason` code so a caller can branch 
 
 ```json
 {
-  "input": "info@blitzm.com",
-  "domain": "blitzm.com",
+  "input": "info@gmail.com",
+  "domain": "gmail.com",
   "verdict": "mail_ok",
   "resolves": true,
   "has_mx": true,
   "null_mx": false,
-  "mx": [{"priority": 10, "exchange": "aspmx.l.google.com"}],
+  "mx": [{"priority": 10, "exchange": "gmail-smtp-in.l.google.com"}],
   "a": ["142.250.0.0"],
   "spf_present": true,
   "resolves_to_private": false,
