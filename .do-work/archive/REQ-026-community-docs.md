@@ -1,19 +1,13 @@
 # REQ-026: Add CHANGELOG.md, CONTRIBUTING.md, SECURITY.md
 
-<!-- claimed-start -->
-**Claimed by:** Toms-MacBook-Pro.local.86800
-**Claimed at:** 2026-07-04T00:24:46Z
-**Heartbeat:** 2026-07-04T00:24:46Z
-<!-- claimed-end -->
-
 **UR:** UR-003
-**Status:** in-progress
+**Status:** done
 **Created:** 2026-07-04
 **Layer:** none
 **Entry point:**
 **Terminal state:**
 **Parent:**
-**Closure proof:**
+**Closure proof:** checkpoint_log:passed commit:b8b8adc
 **Criteria approved:** agent-drafted
 **Priority:** 2
 **Size:** M
@@ -34,10 +28,10 @@ Brief item 6. Ideate Connector: the "passive DNS only, never connects" text exis
 
 ## Acceptance Criteria
 
-- [ ] CHANGELOG.md exists in Keep-a-Changelog format with a 0.1.0 release section
-- [ ] CONTRIBUTING.md exists covering setup, pytest/ruff/mypy gates, and the no-active-probing contribution boundary
-- [ ] SECURITY.md exists, restates the passive-only boundary and HTTP hardening expectations, and names the reporting channel (GitHub Security Advisories / email)
-- [ ] `pytest` green
+- [x] CHANGELOG.md exists in Keep-a-Changelog format with a 0.1.0 release section
+- [x] CONTRIBUTING.md exists covering setup, pytest/ruff/mypy gates, and the no-active-probing contribution boundary
+- [x] SECURITY.md exists, restates the passive-only boundary and HTTP hardening expectations, and names the reporting channel (GitHub Security Advisories / email)
+- [x] `pytest` green
 
 ## Verification Steps
 
@@ -49,3 +43,9 @@ Brief item 6. Ideate Connector: the "passive DNS only, never connects" text exis
    - Expected: at least one reporting channel named
 3. **test** `pytest`
    - Expected: full suite green
+
+## Outputs
+
+- CHANGELOG.md — Keep-a-Changelog format with a `0.1.0` entry summarising the initial public release surface (resolve_mx/resolve_mx_batch, verdicts, reason codes incl. `mx_resolves_to_private`, `aaaa` field, stdio + authenticated HTTP transports, system/DoH backends, TTL cache).
+- CONTRIBUTING.md — uv-based dev setup, `pytest`/`pytest --live`, `ruff check .`/`mypy src` gates, PR expectations, and the hard passive-only contribution boundary (no active probing/SMTP/third-party enrichment).
+- SECURITY.md — Restates the passive-only boundary in the codebase's own words, HTTP-mode hardening expectations (bearer token, private tunnel, never public), and reporting channels (GitHub Security Advisories on rawphp/dns-verify-mcp / email). Bearer-token comparison note deliberately left for REQ-027.
