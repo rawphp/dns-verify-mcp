@@ -1,7 +1,13 @@
 # REQ-027: Verify bearer-token compare is constant-time; document or fix
 
+<!-- claimed-start -->
+**Claimed by:** Toms-MacBook-Pro.local.91682
+**Claimed at:** 2026-07-04T00:31:09Z
+**Heartbeat:** 2026-07-04T00:31:09Z
+<!-- claimed-end -->
+
 **UR:** UR-003
-**Status:** backlog
+**Status:** in-progress
 **Created:** 2026-07-04
 **Layer:** server
 **Entry point:**
