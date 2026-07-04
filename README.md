@@ -64,6 +64,7 @@ Every result also carries a stable machine `reason` code so a caller can branch 
   "null_mx": false,
   "mx": [{"priority": 10, "exchange": "gmail-smtp-in.l.google.com"}],
   "a": ["142.250.0.0"],
+  "aaaa": ["2607:f8b0:4023:c06::1a"],
   "spf_present": true,
   "resolves_to_private": false,
   "reason": "has_usable_mx",
